@@ -5,7 +5,7 @@ void main() {
   runApp(const MyApp());
 }
 
-// ---------- Custom color palette ----------
+
 const Color kDarkRed = Color(0xFFC50000);
 const Color kRed = Color(0xFFE70000);
 
@@ -60,7 +60,7 @@ class RegistrationHomePage extends StatefulWidget {
 }
 
 class _RegistrationHomePageState extends State<RegistrationHomePage> {
-  // ---------- Part III: Form + GlobalKey<FormState> ----------
+  
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   final TextEditingController _officeNameController = TextEditingController();
@@ -70,12 +70,12 @@ class _RegistrationHomePageState extends State<RegistrationHomePage> {
   final TextEditingController _transactionController =
       TextEditingController();
 
-  // ---------- Part IV: Gesture state ----------
+  
   double _imageSize = 120;
   bool _isColored = false;
   Color _borderColor = kDarkRed;
 
-  // ---------- Transactions history ----------
+ 
   final List<Map<String, String>> _transactions = [];
 
   void _toggleImageSize() {
@@ -123,8 +123,7 @@ class _RegistrationHomePageState extends State<RegistrationHomePage> {
     );
   }
 
-  // ---------- Part III: Submit action ----------
-  void _submitForm() {
+    void _submitForm() {
     if (_formKey.currentState!.validate()) {
       final newTransaction = {
         'officeName': _officeNameController.text,
@@ -175,15 +174,6 @@ class _RegistrationHomePageState extends State<RegistrationHomePage> {
           ],
         ),
       );
-
-      // Alternative confirmation using SnackBar instead of AlertDialog:
-      // ScaffoldMessenger.of(context).showSnackBar(
-      //   SnackBar(
-      //     backgroundColor: kDarkRed,
-      //     content: Text('Form submitted successfully!',
-      //         style: GoogleFonts.poppins(color: Colors.white)),
-      //   ),
-      // );
     }
   }
 
@@ -221,7 +211,6 @@ class _RegistrationHomePageState extends State<RegistrationHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // ---------- Part II: AppBar ----------
       appBar: AppBar(
         title: const Text('Office Registration Form'),
         centerTitle: true,
@@ -232,7 +221,6 @@ class _RegistrationHomePageState extends State<RegistrationHomePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // ---------- Header Section (student image + info) ----------
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
@@ -248,7 +236,6 @@ class _RegistrationHomePageState extends State<RegistrationHomePage> {
               ),
               child: Row(
                 children: [
-                  // ---------- Part IV: gesture-enabled student image ----------
                   GestureDetector(
                     onDoubleTap: _toggleImageColor,
                     onLongPress: _showStudentInfo,
@@ -314,7 +301,6 @@ class _RegistrationHomePageState extends State<RegistrationHomePage> {
             ),
             const SizedBox(height: 20),
 
-            // ---------- Transactions Section ----------
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
@@ -417,7 +403,6 @@ class _RegistrationHomePageState extends State<RegistrationHomePage> {
             ),
             const SizedBox(height: 20),
 
-            // ---------- Office Information Form Section ----------
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
@@ -486,8 +471,7 @@ class _RegistrationHomePageState extends State<RegistrationHomePage> {
               ),
             ),
             const SizedBox(height: 20),
-
-            // ---------- Action Buttons ----------
+            
             Row(
               children: [
                 Expanded(
